@@ -8,7 +8,7 @@ export default function Layout() {
       <header className="nav">
         <Link to="/" className="brand">Bean &amp; Brew</Link>
         <nav>
-          <NavLink to="/">Home</NavLink>
+          <NavLink to="/home">Home</NavLink>
           <NavLink to="/shop">Shop</NavLink>
           <NavLink to="/cart">Cart ({count})</NavLink>
         </nav>
