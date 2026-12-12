@@ -17,8 +17,14 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer className="footer">
-        <p>Demo store with fictional data. Contact (sample only): hello@example.com</p>
-      </footer>
+  <p><strong>Bean &amp; Brew</strong>: demo store, all data is fictional.</p>
+  <p>Sample contact (fictional): hello@example.com · +63 000 000 0000 · Sample St., Cebu City</p>
+  <p>
+    <a href="https://facebook.com" target="_blank" rel="noreferrer">Facebook</a>{' · '}
+    <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>{' · '}
+    <a href="https://x.com" target="_blank" rel="noreferrer">X</a>
+  </p>
+</footer>
     </>
   );
 }

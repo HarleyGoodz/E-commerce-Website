@@ -30,3 +30,17 @@ export async function fetchProduct(id) {
   if (error) throw error;
   return data; // null if missing or inactive
 }
+
+export async function fetchRelated(categoryId, excludeId) {
+  const { data, error } = await supabase
+    .from('products')
+    .select('id, name, description, image_url, price, stock, category_id, categories(name)')
+    .eq('is_active', true)
+    .eq('category_id', categoryId)
+    .neq('id', excludeId)
+    .order('name')
+    .limit(3);
+  if (error) throw error;
+  return data;
+}
+
