@@ -3,6 +3,12 @@ import Layout from './components/Layout';
 import ProductDetail from './pages/ProductDetail';
 import Checkout from './pages/Checkout';
 import OrderConfirmation from './pages/OrderConfirmation';
+import AdminLayout from './components/AdminLayout';
+import AdminLogin from './pages/admin/Login';
+import Dashboard from './pages/admin/Dashboard';
+import Orders from './pages/admin/Orders';
+import OrderDetail from './pages/admin/OrderDetail';
+import Customers from './pages/admin/Customers';
 import Home from './pages/Home';
 import Shop from './pages/Shop';
 import Cart from './pages/Cart';
@@ -19,6 +25,16 @@ export default function App() {
         <Route path="/order-confirmation" element={<OrderConfirmation />} />
         <Route path="*" element={<p>Page not found.</p>} />
       </Route>
+
+      <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="orders" element={<Orders />} />
+        <Route path="orders/:id" element={<OrderDetail />} />
+        <Route path="customers" element={<Customers />} />
+      </Route>
+
+
     </Routes>
   );
 }
