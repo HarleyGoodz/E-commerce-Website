@@ -44,3 +44,13 @@ export async function fetchRelated(categoryId, excludeId) {
   return data;
 }
 
+export async function fetchProductsByIds(ids) {
+  if (ids.length === 0) return [];
+  const { data, error } = await supabase
+    .from('products')
+    .select('id, name, price, stock')
+    .eq('is_active', true)   // inactive products simply won't come back
+    .in('id', ids);
+  if (error) throw error;
+  return data;
+}

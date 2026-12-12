@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { toCents } from '../lib/money';
+import { formatPHP, toCents } from '../lib/money';
 
 const CartContext = createContext(null);
 const STORAGE_KEY = 'cart_v1';
@@ -66,13 +66,42 @@ export function CartProvider({ children }) {
   const removeItem = (id) => setItems((prev) => prev.filter((i) => i.id !== id));
   const clearCart = () => setItems([]);
 
+  // Compare the cart against fresh product data. Updates prices and stock,
+// removes unavailable items, clamps quantities, and returns plain-English notes.
+const syncWithProducts = (fresh) => {
+  const byId = new Map(fresh.map((p) => [p.id, p]));
+  const notes = [];
+  const next = [];
+
+  for (const i of items) {
+    const p = byId.get(i.id);
+    if (!p || p.stock < 1) {
+      notes.push(`"${i.name}" is no longer available and was removed from your cart.`);
+      continue;
+    }
+    const priceCents = toCents(p.price);
+    let qty = i.qty;
+    if (priceCents !== i.priceCents) {
+      notes.push(`The price of "${i.name}" changed from ${formatPHP(i.priceCents)} to ${formatPHP(priceCents)}.`);
+    }
+    if (qty > p.stock) {
+      notes.push(`Only ${p.stock} of "${i.name}" are left. Quantity reduced from ${qty} to ${p.stock}.`);
+      qty = p.stock;
+    }
+    next.push({ ...i, name: p.name, priceCents, stock: p.stock, qty });
+  }
+
+  setItems(next);
+  return notes;
+};
+
   const totalCents = useMemo(
     () => items.reduce((sum, i) => sum + i.priceCents * i.qty, 0),
     [items]
   );
   const count = useMemo(() => items.reduce((n, i) => n + i.qty, 0), [items]);
 
-  const value = { items, addItem, setQty, removeItem, clearCart, totalCents, count };
+  const value = { items, addItem, setQty, removeItem, clearCart, syncWithProducts, totalCents, count };
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
