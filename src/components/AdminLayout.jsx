@@ -17,7 +17,7 @@ export default function AdminLayout() {
           <NavLink to="/admin/customers">Customers</NavLink>
           <NavLink to="/admin/products">Products</NavLink>
             <NavLink to="/admin/categories">Categories</NavLink>
-          <Link to="/">View store</Link>
+          <Link to="/home">View store</Link>
           <button className="btn secondary" onClick={signOut}>Log out</button>
         </nav>
       </header>
