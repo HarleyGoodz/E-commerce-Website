@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom';
+
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import ProductDetail from './pages/ProductDetail';
 import Checkout from './pages/Checkout';
@@ -19,8 +20,10 @@ import Cart from './pages/Cart';
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<Navigate to="/admin/login" replace />} />
+
       <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
+        <Route path="/home" element={<Home />} />
         <Route path="/product/:id" element={<ProductDetail />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/cart" element={<Cart />} />
@@ -33,16 +36,13 @@ export default function App() {
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<Dashboard />} />
         <Route path="orders" element={<Orders />} />
-
-<Route path="products" element={<Products />} />
-<Route path="products/new" element={<ProductForm />} />
-<Route path="products/:id/edit" element={<ProductForm />} />
-<Route path="categories" element={<Categories />} />
         <Route path="orders/:id" element={<OrderDetail />} />
+        <Route path="products" element={<Products />} />
+        <Route path="products/new" element={<ProductForm />} />
+        <Route path="products/:id/edit" element={<ProductForm />} />
+        <Route path="categories" element={<Categories />} />
         <Route path="customers" element={<Customers />} />
       </Route>
-
-
     </Routes>
   );
 }
